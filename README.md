@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 墨 — Batmagnai Munkhnasan · Developer Portfolio (Next.js)
 
-## Getting Started
+Converted from a single-file HTML portfolio to **Next.js 16** (App Router, TypeScript, React 19).
 
-First, run the development server:
+## Running it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Build for production:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+.
+├── app/
+│   ├── globals.css        # All styles from the original <style> block
+│   ├── layout.tsx         # Root layout + next/font loading
+│   └── page.tsx           # Composes all sections
+├── components/
+│   ├── Splash.tsx         # Ink-drop splash loader
+│   ├── SvgDefs.tsx        # Reusable SVG filters (rough, inkbleed, etc.)
+│   ├── Nav.tsx            # Top navigation w/ smooth scroll
+│   ├── Hero.tsx           # Hero section
+│   ├── Works.tsx          # Works list + fixed-position hover preview
+│   ├── About.tsx          # Philosophy section
+│   ├── Arsenal.tsx        # Skills grid
+│   ├── Journal.tsx        # Writings section
+│   ├── Contact.tsx        # Contact section
+│   ├── Footer.tsx         # Footer
+│   ├── InkCursor.tsx      # Custom lerped cursor
+│   ├── TweaksPanel.tsx    # Live seal/paper/ink/cursor controls
+│   ├── ScrollReveal.tsx   # IntersectionObserver for .reveal elements
+│   └── Parallax.tsx       # rAF-driven [data-parallax] scroll effects
+├── lib/
+│   └── data.ts            # Works, skills, journal entries, preview SVGs
+├── next.config.js
+├── package.json
+└── tsconfig.json
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What changed from the original
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Fonts** — loaded via `next/font/google` (`Cormorant_Garamond`, `Noto_Serif_JP`, `JetBrains_Mono`) instead of `<link>` tags. This self-hosts them for better performance and removes a network round-trip.
+- **Email** — The original Cloudflare email-obfuscation script was stripped. `Contact.tsx` now uses a plain `mailto:` link. Update the address in `components/Contact.tsx` to your own.
+- **Tweaks panel activation** — The original `__activate_edit_mode` / `__deactivate_edit_mode` `postMessage` protocol was specific to the original host. In this port, press **Shift + T** to toggle the panel. State lives in React, and CSS variables are written to `document.documentElement` exactly as before.
+- **Sumi-e art** — The pine and mountains remain as dashed `art-placeholder` boxes. Drop your own SVGs or images into `components/Hero.tsx` (replacing the `.pine` / `.mountains` divs) when you're ready.
 
-## Deploy on Vercel
+## Data
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All list data — works, skills, journal entries, and the six hover-preview SVGs — lives in `lib/data.ts`. Edit there to update content.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+- `npm run dev` — start the dev server with fast refresh
+- `npm run build` — production build
+- `npm start` — serve the production build
+- `npm run lint` — Next.js lint
